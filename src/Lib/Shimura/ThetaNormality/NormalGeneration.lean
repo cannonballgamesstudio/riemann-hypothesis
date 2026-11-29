@@ -388,6 +388,13 @@ lemma dualLattice_nsmul_le {L₀ : Submodule ℤ V} (hr : r ≠ 0) (h : ∀ u : 
       mul_inv_cancel₀ (Nat.cast_ne_zero.mpr hr), one_mul]
   simpa only [h_eq] using hu ((r⁻¹ : ℝ) • l) h_mem
 
+/-- The Riemann form of `n • B` pairs `l` with `b` as the Riemann form of `B` pairs `l` with
+`n • b`. -/
+private lemma riemannForm_nsmul_apply (n : ℕ) (l b : V) :
+    (n • B).riemannForm l b = B.riemannForm l (n • b) := by
+  rw [RealComplexForm.riemannForm.map_nsmul, LinearMap.smul_apply, LinearMap.smul_apply,
+    map_nsmul]
+
 variable [IsFullRankLattice L]
 
 /-- For (L, B, χ) of ample type (`New.ThetaTori.IsAmpleType`) and `u` in the dual lattice, the
@@ -601,9 +608,8 @@ lemma normBall_pow [IsFullRankLattice L₀] (hAH : IsAppellHumbert (L := L₀) B
     have h_mult : (fun l ↦ (ζ ^ (a + 1)) l * ((a + 1) • B).riemannPhase l b) =
         ζ ^ a * fun l ↦ ζ l * B.riemannPhase l ((a + 1) • b) := by
       ext l
-      have h_rf : ((a + 1) • B).riemannForm l b = B.riemannForm l ((a + 1) • b) := by
-        rw [RealComplexForm.riemannForm.map_nsmul, LinearMap.smul_apply, LinearMap.smul_apply,
-          map_nsmul]
+      have h_rf : ((a + 1) • B).riemannForm l b = B.riemannForm l ((a + 1) • b) :=
+        riemannForm_nsmul_apply (a + 1) l b
       simp only [Pi.mul_apply, Pi.pow_apply, pow_succ, RealComplexForm.riemannPhase, h_rf,
         mul_assoc]
     rw [h_mult, succ_nsmul B a]
