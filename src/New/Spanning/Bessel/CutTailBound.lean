@@ -518,6 +518,13 @@ lemma exists_isDecayMajorant_besselAverage {f m : ℕ} {b : ℝ} {x : 𝔰.G₁}
         (ENNReal.mul_ne_top ofReal_ne_top (besselBallVolume_ne_top (ε := ε) x))
       bound_mul_lintegral_le := h_integral }⟩
 
+/-- Convolution commutes with multiplying the function by a real scalar `c`. -/
+private lemma convolve_const_smul (W : 𝔰.G₁ → EuclideanSpace ℂ I) (e : 𝔰.G₁ → ℂ) (c : ℝ)
+    (y : 𝔰.G₁) : convolve (fun z ↦ c • W z) e y = c • convolve W e y := by
+  change ∫ a, e a⁻¹ • (c • W (y * a)) = c • ∫ a, e a⁻¹ • W (y * a)
+  exact (integral_congr_ae (.of_forall fun a ↦ smul_comm (e a⁻¹) c (W (y * a)))).trans
+    (integral_smul c (fun a ↦ e a⁻¹ • W (y * a)))
+
 /-- The Bessel function and its cut. Fix a unitary matrix that takes the form of G₁ to the diagonal
 form with signs `ε` (the instance `UnitarySignFrame 𝔰 ε`). Let `l = 2λ` be a parameter for `ε` of
 gap `500 r ^ 3 + A` with entries bounded by `L`. Let `c_λ = l.dsCoeffInFrame` be its discrete series
@@ -568,10 +575,7 @@ lemma exists_isCutPair_besselAverage {m : ℕ} {b : ℝ} {x : 𝔰.G₁} {v : Eu
     · rw [lintegral_const_mul' _ _ (pow_ne_top eNorm_ne_top), hc]
   have hF_repr : convolve F e = F := by
     funext y
-    calc convolve F e y = c • convolve W e y := by
-          change ∫ a, e a⁻¹ • (c • W (y * a)) = c • ∫ a, e a⁻¹ • W (y * a)
-          exact (integral_congr_ae (.of_forall fun a ↦ smul_comm (e a⁻¹) c (W (y * a)))).trans
-            (integral_smul c (fun a ↦ e a⁻¹ • W (y * a)))
+    calc convolve F e y = c • convolve W e y := convolve_const_smul W e c y
       _ = c • W y := by rw [h_repr]
   have hb_two : 2 ≤ b := by linarith
   have hb_pos : 0 < b := two_pos.trans_le hb_two
