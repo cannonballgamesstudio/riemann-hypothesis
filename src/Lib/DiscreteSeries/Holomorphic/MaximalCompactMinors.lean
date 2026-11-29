@@ -283,6 +283,18 @@ theorem IsHolOfWeight.mul {Φ : Type} [Fintype Φ] {u v : Φ → n → ℤ} {F G
   ring
 
 
+/-- For `w` dominant within each block of `ε` and `b` block diagonal and triangular for `o`,
+`b i j = 0` whenever `w i < w j`. -/
+private lemma IsKDominant.apply_eq_zero_of_lt (ho : o.Injective) (hw : IsKDominant ε o w)
+    {b : Matrix n n ℂ} (hb : b ∈ blockDiagAlg ε) (hb_borel : IsBorelMatrix o b) {i j : n}
+    (hij : w i < w j) : b i j = 0 := by
+  by_cases h_sign : ε i = ε j
+  · rcases lt_trichotomy (o i) (o j) with h_lt | h_eq | h_gt
+    · exact absurd hij (hw i j h_sign h_lt).not_gt
+    · simp [ho h_eq] at hij
+    · exact hb_borel.left h_gt
+  · exact mem_blockDiagAlg.mp hb i j h_sign
+
 /-- Let `o` be injective and `w` dominant within each block of `ε` (`New.IsKDominant ε o w`:
 `w j ≤ w i` whenever `ε i = ε j` and `o i < o j`). Here `weightMinors w g` is the product over
 integers `t` of the principal minor of `g` on `{i | t ≤ w i}`, divided by `det g` when `t ≤ 0`.
@@ -294,13 +306,8 @@ theorem IsKDominant.weightMinors_mul_borel (ho : o.Injective) (hw : IsKDominant 
     (hb_borel : IsBorelMatrix o b) :
     weightMinors w (x * b) = weightMinors w x * diagChar w b := by
   -- `b` lies in `blockDiagAlg ε` and is triangular for `o`, so `b i j = 0` whenever `w i < w j`.
-  have h_block (i j : n) (hij : w i < w j) : b i j = 0 := by
-    by_cases h_sign : ε i = ε j
-    · rcases lt_trichotomy (o i) (o j) with h_lt | h_eq | h_gt
-      · exact absurd hij (hw i j h_sign h_lt).not_gt
-      · simp [ho h_eq] at hij
-      · exact hb_borel.left h_gt
-    · exact mem_blockDiagAlg.mp hb i j h_sign
+  have h_block (i j : n) (hij : w i < w j) : b i j = 0 :=
+    IsKDominant.apply_eq_zero_of_lt ho hw hb hb_borel hij
   -- The minors in `weightMinors w` are therefore multiplicative, and those of the triangular matrix
   -- `b` are those of its diagonal part `d`. So `x * b` has the same minors as `d * x`, for which
   -- `weightMinors_diagonal_mul` gives the character.
