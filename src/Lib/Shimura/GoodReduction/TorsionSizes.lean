@@ -358,6 +358,16 @@ lemma _root_.New.IsAppellHumbert.pow_four_mul_mem_span_thetaShift (hB : IsAppell
   -- theta functions of its type, in particular `g ^ (4 * n)`
   exact hB'.thetaSpace_le_of_thetaShift_mem hg₂ hg₂0 _ (image_subset_iff.mp subset_span) (pow hg _)
 
+/-- If `M ^ (4 n) ≤ M ^ n * C` with `0 < n`, then `M ≤ max 1 C`. -/
+private lemma le_one_sup_of_pow_four_mul_le {M C : ℝ≥0} {n : ℕ} (hn : 0 < n)
+    (h : M ^ (4 * n) ≤ M ^ n * C) : M ≤ 1 ⊔ C := by
+  obtain hM | hM := le_or_gt M 1
+  · exact le_sup_of_le_left hM
+  · refine le_sup_of_le_right (le_of_mul_le_mul_left ?_ (pow_pos hM.pos n))
+    calc M ^ n * M = M ^ (n + 1) := (pow_succ M n).symm
+      _ ≤ M ^ (4 * n) := pow_le_pow_right₀ hM.le (by lia)
+      _ ≤ M ^ n * C := h
+
 /-- Let `L` be a full lattice in a finite-dimensional complex space `V`, and let `v` be an
 ℝ≥0-valued valuation on ℂ. A size φ of degree `B` is the function `sizeAt` of `f` on the torsion
 points of `V/L`, where `f` is a theta function of type (`B`, χ) for some χ with `IsAmpleType B χ`.
@@ -410,12 +420,7 @@ lemma bddAbove_of_mem_sizes (hφ : φ ∈ B.sizes v) : BddAbove (range φ) := by
     rw [mul_comm N m, mul_nsmul]
     exact nsmul_mem hx N
   refine (h_le _ hx_H).trans ?_
-  obtain hM | hM := le_or_gt M 1
-  · exact le_sup_of_le_left hM
-  · refine le_sup_of_le_right (le_of_mul_le_mul_left ?_ (pow_pos hM.pos n))
-    calc M ^ n * M = M ^ (n + 1) := (pow_succ M n).symm
-      _ ≤ M ^ (4 * n) := pow_le_pow_right₀ hM.le (by lia)
-      _ ≤ M ^ n * iSup (v ∘ c) := h_pow
+  exact le_one_sup_of_pow_four_mul_le (by lia) h_pow
 
 lemma le_iSup_of_mem_sizes (hφ : φ ∈ B.sizes v) (x : ↥(torsionPoints L)) : φ x ≤ iSup φ :=
   le_ciSup (bddAbove_of_mem_sizes hφ) x
