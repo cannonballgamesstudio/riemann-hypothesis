@@ -2,10 +2,10 @@
 
 Only some of the citations were compared with their sources. The table lists the 227 citations that were part of the comparison. A place is a theorem, section or page number; places that were looked for and could not be confirmed were dropped. At second hand means from a table of contents, a catalogue or a citation in another work.
 
-- compared, place confirmed: 84
+- compared, place confirmed: 85
 - not compared, no place given: 7
 - place confirmed at second hand: 31
-- work found, no place given: 105
+- work found, no place given: 104
 
 The citations of 120 other files were not part of this check, nor were further citations in the files below that stand outside the checked paragraphs; 67 of these files give places. They are listed at the end.
 
@@ -158,7 +158,7 @@ The citations of 120 other files were not part of this check, nor were further c
 | M. Harris, D. Soudry, R. Taylor, l-adic representations ... I | work found, no place given | `Lib/GaloisRep/Main/ThetaLift` |
 | M. Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arith. 27 (1975), Theorem 2, p. 193 | compared, place confirmed | `Lib/Analytic/QuadraticTwist` |
 | Mazur-Tate, no title given | work found, no place given | `New/Congruences/FirstOrder/AuxiliaryPrimeTie`, `New/Congruences/FitTwistsExist` |
-| Miller and Schmid, On the rapid decay of cuspidal automorphic forms, Adv. Math. 231 (2012) | work found, no place given | `Lib/Adelic/AutomorphicForms/Cuspidality` |
+| Miller and Schmid, On the rapid decay of cuspidal automorphic forms, Adv. Math. 231 (2012), arXiv 1106.2149v1, Theorem A (§1) | compared, place confirmed | `Lib/Adelic/AutomorphicForms/Cuspidality` |
 | Milne, Arithmetic Duality Theorems | work found, no place given | `Lib/General/Algebra/CartanMap` |
 | Milne, Class Field Theory | compared, place confirmed | `Lib/ClassField/HeckeL/ContinuationAtOne` |
 | Milne, Étale Cohomology | compared, place confirmed | `Lib/Cohomology/TorsionTheories` |
