@@ -161,6 +161,8 @@ def ResField : Type _ := IsLocalRing.ResidueField (LocInt w)
 /-- The absolute norm of the prime ideal w, that is, the order of its residue field. -/
 abbrev FinPlace.q : ℕ := w.asIdeal.absNorm
 
+/-- For a finite place `w` of a number field `E`, the absolute norm `w.q` of the prime ideal `w`
+is greater than 1. -/
 @[simp] lemma FinPlace.one_lt_q : 1 < w.q := one_lt_absNorm w
 
 /-- For any finite place `w`, `w.q - 1` is strictly positive. -/
@@ -172,6 +174,8 @@ lemma FinPlace.one_le_q : 1 ≤ w.q := w.one_lt_q.le
 /-- For any finite place `w`, the cardinality `w.q` of the residue field is strictly positive. -/
 lemma FinPlace.q_pos : 0 < w.q := zero_lt_one.trans w.one_lt_q
 
+/-- For a finite place `w` of a number field `E`, the absolute norm `w.q` of the prime ideal `w`
+is not zero. -/
 lemma FinPlace.q_ne_zero : w.q ≠ 0 := w.q_pos.ne'
 
 /-- The four consequences of `1 < w.q` for the order `w.q` of the residue field at `w`, collected
@@ -191,6 +195,8 @@ def uniformizer : (adicCompletion E w)ˣ :=
 /-- The ring homomorphism sending a finite adele to its component in E_w. -/
 def evalAt : 𝔸f E →+* LocField w := evalRingHom (fun v ↦ LocField v) w
 
+/-- For a finite place `w` of a number field `E` and a finite adele `x` of `E`, `evalAt w x` is
+the component `x w` of `x` at `w`. -/
 @[simp] lemma evalAt_apply (x : 𝔸f E) : evalAt w x = x w := rfl
 
 /-- The map sending a in E_w to the finite adele with component a at w and 0 elsewhere, a ring
@@ -201,6 +207,8 @@ def singleAdele : LocField w →ₙ+* 𝔸f E where
   map_zero' := single_zero LocInt w
   map_add' := single_add LocInt w
 
+/-- For a finite place `w` of a number field `E` and `x` in the completion `LocField w`, the
+component at `w` of the finite adele `singleAdele w x` is `x`. -/
 @[simp] lemma singleAdele_same (x : LocField w) : singleAdele w x w = x := dite_eq_left rfl
 
 /-- Evaluating a single-place finite adele at a distinct place gives zero. -/
@@ -320,6 +328,9 @@ def locMap (h : w.comap f = u) : adicCompletion K u →+* adicCompletion L w :=
   -- The extension of `f` to the completions from Tau Ceti.
   u.adicCompletionExtension K L w
 
+/-- Let `f : K →+* L` be a homomorphism of number fields, `w` a finite place of `L`, `u` a finite
+place of `K`, and `hw` a proof that `w.comap f = u`. The map `locMap f hw` from the completion of
+`K` at `u` to the completion of `L` at `w` is continuous. -/
 @[fun_prop] lemma continuous_locMap {u : FinPlace K} {w : FinPlace L} (hw : w.comap f = u) :
     Continuous (locMap f hw) :=
   let := f.toAlgebra
@@ -408,6 +419,8 @@ lemma adeleMap_apply {u : FinPlace K} {w : FinPlace L} (hw : w.comap f = u) (x :
   subst hw
   rfl
 
+/-- For a homomorphism `f : K →+* L` of number fields, the map `adeleMap f` from the finite adeles
+of `K` to the finite adeles of `L` is continuous. -/
 @[fun_prop] lemma continuous_adeleMap : Continuous (adeleMap f) :=
   mapAlong_continuous LocField LocField (FinPlace.comap f) (tendsto_place_comap_cofinite f) _
     (by simp [MapsTo, mem_LocInt]) fun _ ↦ continuous_locMap f rfl
@@ -423,6 +436,8 @@ variable [IsCMField E]
 
 instance : StarRing (𝓞 E) := starRingOfInvolution (ringOfIntegersComplexConj E) (by aesop_cat)
 
+/-- For an algebraic integer `x` of a CM field `E`, the image in `E` of `star x` is `star` of the
+image of `x` in `E`. -/
 @[simp, norm_cast] lemma coe_star_ringOfIntegers (x : 𝓞 E) : star x = star x.val := rfl
 
 /-- A complex embedding φ of a CM field E commutes with complex conjugation: φ (x̄) is the complex
@@ -444,6 +459,8 @@ instance : InvolutiveStar (FinPlace E) where
 from its complex conjugate. -/
 abbrev FinPlace.IsSplit (w : FinPlace E) : Prop := star w ≠ w
 
+/-- For a finite place `w` of a CM field `E` and an algebraic integer `x` of `E`, `x` lies in the
+prime ideal of the conjugate place `star w` iff `star x` lies in the prime ideal of `w`. -/
 @[simp]
 lemma mem_star_place {w : FinPlace E} {x : 𝓞 E} : x ∈ (star w).asIdeal ↔ star x ∈ w.asIdeal := .rfl
 
@@ -534,6 +551,8 @@ complex conjugation. -/
 def conjLoc : adicCompletion E u →+* adicCompletion E w :=
   locMap (starRingEnd E) (star_eq_iff_star_eq.mp h)
 
+/-- Let `u` and `w` be finite places of a CM field `E` and `h` a proof that `star u = w`. For `x`
+in the completion of `E` at `u`, the valuation of `conjLoc h x` equals the valuation of `x`. -/
 @[simp] lemma v_conjLoc {u w : FinPlace E} (h : star u = w) (x : adicCompletion E u) :
     v (conjLoc h x) = v x :=
   v_locMap_eq_of_surjective _ _ starRingAut.surjective x
@@ -579,6 +598,8 @@ lemma residue_eq_iff_valuation_sub_lt_one {F Γ : Type*} [Field F] [LinearOrdere
     algebraMap (𝓞 E) (ResField w) x = 0 ↔ x ∈ w.asIdeal :=
   residue_eq_iff_valuation_sub_lt_one.trans (by simp [valuation_lt_one_iff_mem])
 
+/-- For a finite place `w` of a number field `E` and `γ` in `WithZero (Multiplicative ℤ)`, the set
+of `x` in `LocField w` with `v x < γ` is open. -/
 lemma isOpen_v_lt (γ : WithZero (Multiplicative ℤ)) : IsOpen {x : LocField w | v x < γ} :=
   isOpen_lt continuous_v (by fun_prop)
 
@@ -603,6 +624,8 @@ instance : ProperSpace (LocField w) :=
 instance compactSpace_LocInt : CompactSpace (LocInt w) :=
   properSpace_iff_compactSpace_integer.mp inferInstance
 
+/-- For a finite place `w` of a number field `E`, the ring of integers `LocInt w` is a compact
+subset of the completion `LocField w`. -/
 lemma isCompact_LocInt : IsCompact (LocInt w : Set (LocField w)) :=
   isCompact_iff_compactSpace.mpr (compactSpace_LocInt w)
 
@@ -612,11 +635,17 @@ deriving instance PolishSpace for LocField
 
 /-! ### The topology of the finite adeles -/
 
+/-- For a number field `E`, the subring `Ô E` of integral finite adeles is a compact subset of the
+finite adeles `𝔸f E`. -/
 lemma isCompact_Ô : IsCompact (Ô E : Set (𝔸f E)) :=
   FiniteAdeleRing.isCompact_integralAdeles (R := 𝓞 E) (K := E)
 
+/-- For a number field `E`, the subring `Ô E` of integral finite adeles is an open subset of the
+finite adeles `𝔸f E`. -/
 lemma isOpen_Ô : IsOpen (Ô E : Set (𝔸f E)) := FiniteAdeleRing.isOpen_integralAdeles (𝓞 E) E
 
+/-- For a finite place `w` of a number field `E`, the map `evalAt w` from the finite adeles `𝔸f E`
+to the completion `LocField w` is continuous. -/
 @[fun_prop]
 lemma continuous_evalAt : Continuous (evalAt w) := continuous_eval w
 
@@ -636,6 +665,8 @@ lemma algebraMap_mem_Ô {x : E} : ↑x ∈ Ô E ↔ IsIntegral ℤ x :=
 /-- The image of an algebraic integer in the finite adeles is integral at every finite place. -/
 lemma coe_mem_Ô (a : 𝓞 E) : ↑a ∈ Ô E := algebraMap_mem_Ô.2 a.isIntegral_coe
 
+/-- For a number field `E` and a nonzero natural number `d`, the image of `d` in the finite adeles
+`𝔸f E` is a unit. -/
 lemma isUnit_natCast_finAdele {d : ℕ} (hd : d ≠ 0) : IsUnit (d : 𝔸f E) :=
   mod_cast (cast_ne_zero.mpr hd).isUnit.map (algebraMap E (𝔸f E))
 
@@ -711,6 +742,8 @@ lemma exists_eq_mul_iff_v_le {x c : 𝔸f E} :
 instance : Algebra (𝓞 E) (Ô E) :=
   inferInstanceAs (Algebra (𝓞 E) (FiniteAdeleRing.integralAdeles (𝓞 E) E))
 
+/-- For an algebraic integer `x` of a number field `E`, the finite adele underlying
+`algebraMap (𝓞 E) (Ô E) x` is the image of `x` in `𝔸f E`. -/
 @[simp]
 lemma coe_algebraMap_Ô (x : 𝓞 E) : (algebraMap (𝓞 E) (Ô E) x).val = ↑x := rfl
 
@@ -794,12 +827,18 @@ variable {E : Type*} [Field E] [NumberField E] (S : Set (FinPlace E)) (x y : �
 Tau Ceti's `FiniteAdeleRing.zero_apply`, `one_apply`, `add_apply`, `sub_apply` and `mul_apply`
 cover the other ring operations. -/
 
+/-- For a finite adele `x` of a number field `E` and a finite place `w` of `E`, the component of
+`-x` at `w` is the negative of the component of `x` at `w`. -/
 @[simp]
 lemma finAdele_neg_apply : (-x) w = -x w := rfl
 
+/-- For a finite adele `x` of a number field `E`, a finite place `w` of `E` and a natural number
+`k`, the component of `x ^ k` at `w` is the `k`-th power of the component of `x` at `w`. -/
 @[simp]
 lemma finAdele_pow_apply (k : ℕ) : (x ^ k) w = x w ^ k := rfl
 
+/-- For a number field `E`, a finite place `w` of `E` and a natural number `k`, the component at
+`w` of the finite adele `(k : 𝔸f E)` is `k`. -/
 @[simp]
 lemma finAdele_natCast_apply (k : ℕ) : (k : 𝔸f E) w = k := rfl
 
@@ -821,6 +860,8 @@ lemma reduceAt_algebraMap (x : 𝓞 E) :
     reduceAt w (algebraMap (𝓞 E) (Ô E) x) = algebraMap (𝓞 E) (ResField w) x := rfl
 
 open scoped Classical in
+/-- For a set `S` of finite places of a number field `E` and a finite place `w` of `E`, the
+component of `idem S` at `w` is 1 if `w ∈ S` and 0 otherwise. -/
 @[local simp]
 lemma idem_apply : idem S w = if w ∈ S then 1 else 0 := rfl
 
@@ -841,6 +882,8 @@ lemma reduceAt_idem : reduceAt w ⟨idem S, idem_mem_Ô S⟩ = if w ∈ S then 1
 
 lemma idem_mul_self : idem S * idem S = idem S := by aesop
 
+/-- For a set `S` of finite places of a number field `E`, the finite adele `idem Sᶜ` of the
+complement of `S` equals `1 - idem S`. -/
 lemma idem_compl : idem Sᶜ = 1 - idem S := by aesop
 
 /-- For a finitely supported family of integers `d` on the finite places of `E` there is a finite
@@ -857,9 +900,13 @@ lemma exists_idele_eq_uniformizer_zpow (d : FinPlace E → ℤ) (hd : d.HasFinit
 
 variable {S x w}
 
+/-- For a set `S` of finite places of a number field `E` and a finite place `w ∈ S`, the component
+of `idem S` at `w` is 1. -/
 @[simp]
 lemma idem_of_mem (hw : w ∈ S) : idem S w = 1 := ite_eq_left hw
 
+/-- For a set `S` of finite places of a number field `E` and a finite place `w ∉ S`, the component
+of `idem S` at `w` is 0. -/
 @[simp]
 lemma idem_of_notMem (hw : w ∉ S) : idem S w = 0 := ite_eq_right hw
 
@@ -895,6 +942,8 @@ noncomputable instance : StarRing (Ô E) := starRing ⟨_, star_mem_Ô⟩
 
 /-! ### Complex conjugation -/
 
+/-- For a CM field `E` and `x` in `Ô E`, the finite adele underlying `star x` is `star` of the
+finite adele underlying `x`. -/
 @[simp, norm_cast]
 lemma coe_star_Ô (x : Ô E) : (star x : Ô E) = star x.val := rfl
 
@@ -959,6 +1008,7 @@ lemma adeleMap_adeleMap [NumberField L] :
     ∀ x : 𝔸f K, adeleMap g (adeleMap f x) = adeleMap (g.comp f) x :=
   denseRange_algebraMap_finAdele.eq fun x : K ↦ by simp
 
+/-- For a number field `K` and every finite adele `x` of `K`, `adeleMap (RingHom.id K) x = x`. -/
 @[simp]
 lemma adeleMap_id : ∀ x : 𝔸f K, adeleMap (RingHom.id K) x = x :=
   denseRange_algebraMap_finAdele.eq fun x : K ↦ by simp
@@ -1057,6 +1107,8 @@ variable [Algebra K L] {ι : Type*} [Fintype ι] (b : Basis ι K L)
 /-- The finite adeles `𝔸f L` are an algebra over `𝔸f K`, via the inclusion `finAdeleIncl K L`. -/
 instance (priority := low) adeleAlgebra : Algebra (𝔸f K) (𝔸f L) := (finAdeleIncl K L).toAlgebra
 
+/-- For number fields `K` and `L` with `L` an algebra over `K`, the algebra map from `𝔸f K` to
+`𝔸f L` is `finAdeleIncl K L`. -/
 @[local simp]
 lemma algebraMap_eq_finAdeleIncl : algebraMap (𝔸f K) (𝔸f L) = finAdeleIncl K L := rfl
 
