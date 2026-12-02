@@ -71,14 +71,14 @@ lemma one_le_pow_mul_kTypeNormSq [Nonempty n] (hl : l.HasLargeGap A) (hL : ∀ i
   simpa [h_univ, dsCoeff_of_mem_maxCompactU, integral_const_mul] using h_ball
 
 /-- Let the parameter `l = 2λ` have gap `500 n ^ 3 + A` and `|l i| ≤ L`, and let `T` be at least
-`1`, `n ^ 2` and `n ^ 2 log (n + L + 1)`. Then the mean `μ.kTypeNormSq` over `K = maxCompactU ε` of
+`n ^ 2` and `n ^ 2 log (n + L + 1)`. Then the mean `μ.kTypeNormSq` over `K = maxCompactU ε` of
 the squared modulus of the highest weight coefficient `weightMinors μ`, for `μ = l.lowestKType`, is
 at least `exp (-5000 T)`. The inverse of `μ.kTypeNormSq` plays the part of the dimension of the
 lowest `K`-type, so this takes the place of the bound from Weyl's dimension formula. -/
 lemma exp_neg_le_kTypeNormSq [Nonempty n] (hl : l.HasLargeGap A) (hL : ∀ i : n, |l i| ≤ L)
-    (hT : 1 ≤ T) (hT_card : card n ^ 2 ≤ T)
-    (hT_log : card n ^ 2 * Real.log (card n + L + 1) ≤ T) :
+    (hT_card : card n ^ 2 ≤ T) (hT_log : card n ^ 2 * Real.log (card n + L + 1) ≤ T) :
     Real.exp (-(5000 * T)) ≤ l.lowestKType.kTypeNormSq := by
+  have hT : 1 ≤ T := (one_le_pow₀ (mod_cast Fintype.card_pos)).trans hT_card
   have h_pos : 0 < l.lowestKType.kTypeNormSq := kTypeNormSq_pos l.lowestKType
   -- Take logarithms in the lower bound.
   have h_log : 0 ≤ 2 * card n ^ 2 * (Real.log 2000 + 6 * Real.log (card n + L + 1)) +
@@ -88,8 +88,7 @@ lemma exp_neg_le_kTypeNormSq [Nonempty n] (hl : l.HasLargeGap A) (hL : ∀ i : n
   -- Here `log 2000 ≤ 2000` and `log 4 ≤ 4` suffice.
   have h_mul : (card n : ℝ) ^ 2 * Real.log 2000 ≤ card n ^ 2 * 2000 := by
     grw [Real.log_le_self (by norm_num)]
-  exact (Real.le_log_iff_exp_le h_pos).1
-    (by linarith [Real.log_le_self (zero_le_four : (0 : ℝ) ≤ 4)])
+  exact (Real.le_log_iff_exp_le h_pos).1 (by linarith [Real.log_le_self zero_le_four])
 
 end Dimension
 
@@ -407,6 +406,6 @@ lemma exists_norm_dsCoeff_div_cexp_sub_le [Nonempty n] (hl : l.HasLargeGap A)
         rw [← Real.exp_add, show -100 * T + -(5000 * T) = -(5100 * T) by ring]
         simp [integral_add h_sq (integrable_const _), integral_const_mul]
     _ ≤ (Real.exp (-q) / 10 + Real.exp (-100 * T)) * l.lowestKType.kTypeNormSq := by
-        grw [exp_neg_le_kTypeNormSq hl hL hT hT_card hT_log, add_mul]
+        grw [exp_neg_le_kTypeNormSq hl hL hT_card hT_log, add_mul]
 
 end New.DiscreteSeries
