@@ -210,8 +210,7 @@ theorem sum_frequencies_le (B : ℝ) (k : ℕ) (X : Finset E) (c : InfinitePlace
           (Ideal.absNorm (Algebra.denIdeal (R := 𝓞 E) E y) : ℝ)⁻¹ ^ 3) :=
       sum_le_sum fun y hy ↦ frequency_term_le T k hB h_lower h_upper (hX₀ y hy) (hXT y hy)
     _ ≤ (∏ v, |x v| ^ k * B ^ 6) * (64 * 38 * Real.exp 4) ^ numInfPlaces E := by
-      have h_norm (v : InfinitePlace E) (y : E) : ‖Φ v y‖ = v y := by
-        rw [← InfinitePlace.apply, mk_Φ]
+      have h_norm (v : InfinitePlace E) (y : E) : ‖Φ v y‖ = v y := PlaceEmbedding.norm_apply v y
       simp_rw [h_norm]
       grw [← mul_sum, sum_prod_inv_max_one_pow_six_mul_inv_absNorm_denIdeal_pow_three_le]
     _ ≤ ∏ v, |x v| ^ k * B ^ 6 * S.b ^ 3 := by
