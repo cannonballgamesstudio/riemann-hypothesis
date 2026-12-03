@@ -439,14 +439,13 @@ lemma realPairWeil_detVector {k : ℕ} (hn : card n = 2 * (k + negCount s))
     have h_sum := negCount_neg_add (a := s)
     have h_eq : negCount (-s) = card {i : n // s i = 1} := by simp [negCount]
     omega
+  have h_half : card n / 2 = k + negCount s := by omega
   have h_exp_pos (w : InfinitePlace E) :
       targetWeight n μ w - Nat.card {i : n // s i = -1} = -(m w : ℤ) := by
-    have h_half : card n / 2 = k + negCount s := by omega
     simp [targetWeight, h_half, hμ w, negCount]
     ring
   have h_exp_neg (w : InfinitePlace E) :
       targetWeight n μ w - Nat.card {i : n // s i = - -1} = -((m w + 2 * k : ℕ) : ℤ) := by
-    have h_half : card n / 2 = k + negCount s := by omega
     simp [targetWeight, h_half, hμ w, h_card_pos]
     ring
   have h_ne (w : InfinitePlace E) (σ : ℤˣ) : principalMinor (g w) (t · = σ) ≠ 0 := by
