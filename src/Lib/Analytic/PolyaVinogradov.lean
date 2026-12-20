@@ -35,7 +35,7 @@ variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
 character `χ` mod `q` one has `|∑_{1 ≤ v ≤ X} χ v| ≤ 2 √q (1 + log q)` for all `X`. -/
 theorem polya_vinogradov (hχ : χ ≠ 1) (X : ℕ) :
     ‖∑ v ∈ Ioc 0 X, χ v‖ ≤ 2 * √q * (1 + Real.log q) := by
-  -- Apply Tau Ceti's bound for the primitive `ψ` mod `M` that induces `χ`.
+  -- This is Tau Ceti's bound for `χ`, once `Ioc 0 X` is written as `Icc 1 X`.
   have h_Icc : Ioc 0 X = Icc 1 X := by ext; simp; omega
   rw [h_Icc]
   exact χ.norm_sum_Icc_le_of_ne_one hχ X
