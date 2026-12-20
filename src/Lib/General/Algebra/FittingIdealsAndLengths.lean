@@ -391,7 +391,6 @@ private lemma mem_toLin'_range_iff_forall_sum_smul_eq_zero {M N : Matrix n n O}
   constructor
   · -- For `v = M *ᵥ t` we get `N *ᵥ v = a • t`, which pairs to zero modulo `a`.
     rintro ⟨t, rfl⟩ _ ⟨x, -, rfl⟩
-    -- Rewrite the double sum as `∑ i, (N *ᵥ (M *ᵥ t)) i • x i = ∑ i, (a • t) i • x i`.
     rw [h_pair]
     simp [hNM, smul_mulVec, smul_quot_eq_zero_of_dvd]
   · -- Conversely `a` divides `N *ᵥ v`, say `N *ᵥ v = a • t = N *ᵥ M *ᵥ t`, and `N` is injective.
